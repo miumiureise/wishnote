@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>願望A/B分解ノート</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">Reflection notebook</p>
+      <h1>願望A/B分解ノート</h1>
+      <p class="subtitle">表の願いAの奥にある、本当に欲しい状態Bを探す鏡</p>
+      <p class="notice">これは運命を決める道具ではなく、自分の願いを整理するためのノートです</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor-panel" aria-labelledby="form-title">
+      <div class="section-title">
+        <span class="moon" aria-hidden="true"></span>
+        <h2 id="form-title">願望カードを書く</h2>
+      </div>
+
+      <form id="wish-form" class="wish-form">
+        <input type="hidden" id="card-id">
+
+        <label>
+          タイトル
+          <input id="title" type="text" placeholder="例：CAになりたい" required>
+        </label>
+
+        <label>
+          表の願望A
+          <textarea id="wish-a" rows="3" placeholder="最初に浮かんだ、表面的に欲しいもの" required></textarea>
+        </label>
+
+        <label>
+          本当に欲しい状態B
+          <textarea id="wish-b" rows="3" placeholder="Aの奥にある、心が本当に求めている状態" required></textarea>
+        </label>
+
+        <label>
+          なぜAだと思ったか
+          <textarea id="why-a" rows="3" placeholder="Aを欲しいと思った理由やきっかけ"></textarea>
+        </label>
+
+        <label>
+          Bを得る別ルート
+          <textarea id="route-b" rows="3" placeholder="A以外でBに近づく方法"></textarea>
+        </label>
+
+        <label>
+          今できる小さい一歩
+          <textarea id="small-step" rows="3" placeholder="今日・今週できる小さな行動"></textarea>
+        </label>
+
+        <label>
+          気づきメモ
+          <textarea id="memo" rows="3" placeholder="書いていて気づいたこと"></textarea>
+        </label>
+
+        <label>
+          ステータス
+          <select id="status">
+            <option value="考え中">考え中</option>
+            <option value="実験中">実験中</option>
+            <option value="叶った">叶った</option>
+            <option value="手放した">手放した</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" id="save-button">カードを保存</button>
+          <button type="button" class="ghost-button" id="reset-button">入力を空にする</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-panel" aria-labelledby="list-title">
+      <div class="section-title">
+        <span class="mirror" aria-hidden="true"></span>
+        <h2 id="list-title">願望カード一覧</h2>
+      </div>
+
+      <div class="tools">
+        <label>
+          キーワード検索
+          <input id="search-input" type="search" placeholder="言葉で探す">
+        </label>
+
+        <label>
+          ステータスで絞り込み
+          <select id="status-filter">
+            <option value="すべて">すべて</option>
+            <option value="考え中">考え中</option>
+            <option value="実験中">実験中</option>
+            <option value="叶った">叶った</option>
+            <option value="手放した">手放した</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="card-list" class="card-list"></div>
+      <p id="empty-message" class="empty-message">条件に合うカードがありません。</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
